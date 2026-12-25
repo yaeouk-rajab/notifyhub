@@ -240,3 +240,8 @@ To check by hand without Docker: build, then `npm prune --omit=dev`, then
 start `dist/index.js` against a real database.
 (`pino-pretty` is correctly a devDependency: `src/utils/logger.ts` only
 loads it when `NODE_ENV=development`.)
+
+## `effect`, `glob` and `minimatch` overrides
+
+These `package.json` `overrides` are security pins for transitive dependencies.
+Drop each one once the parent package's own range includes a patched version.
