@@ -108,6 +108,25 @@ behind the real-time design.
 | `npm run prisma:generate`            | Regenerate the Prisma client (`src/generated/`)      |
 | `npm run prisma:migrate`             | Create + apply a new migration                       |
 
+## Releasing
+
+After CI has passed for a commit on `main`, push a tag `vX.Y.Z` (or
+`vX.Y.Z-rc.1`) on it. The release builds the runtime image, smoke tests it
+against PostgreSQL (`.github/scripts/smoke-test.sh`), publishes that same image
+to `ghcr.io/yaeouk-rajab/notifyhub` and creates a GitHub Release with the image
+digest, an SBOM and build provenance. An existing version is never overwritten.
+
+The steps are in a shared workflow,
+[release-workflows](https://github.com/yaeouk-rajab/release-workflows), pinned
+to a commit in `.github/workflows/release.yml`.
+
+The shared workflow signs the image, so verify with it as the signer:
+
+```bash
+gh attestation verify oci://ghcr.io/yaeouk-rajab/notifyhub@<digest> \
+  --repo yaeouk-rajab/notifyhub --signer-repo yaeouk-rajab/release-workflows
+```
+
 ## License
 
 MIT

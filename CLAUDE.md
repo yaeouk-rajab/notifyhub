@@ -42,11 +42,12 @@ whether `--runInBand` got dropped somewhere.
 `docker compose up` locally and don't burn a turn diagnosing why it
 "doesn't work" — it's a sandbox limitation, not a bug. Trust the `docker`
 job in `.github/workflows/ci.yml` (required check "Docker build") for real
-verification. It builds the `runtime` image, then runs it the way
-`docker-compose.yml` does (`prisma migrate deploy`, then the server) against
-a Postgres service container, and fails unless `/healthz` answers, a
-GraphQL `channels` query reads the database, and the container exits 0 on
-SIGTERM. Container logs are printed in the job's "Container logs" step.
+verification. It builds the `runtime` image, then runs
+`.github/scripts/smoke-test.sh`, which starts its own Postgres, runs the image
+the way `docker-compose.yml` does (`prisma migrate deploy`, then the server),
+and fails unless `/healthz` answers, a GraphQL `channels` query reads the
+database, and the container exits 0 on SIGTERM. The script prints the
+container logs on exit. The release workflow runs the same script.
 
 ## Package versions in this repo's ecosystem, as of this session (Sept 2026)
 
